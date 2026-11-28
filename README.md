@@ -1,38 +1,60 @@
-# Quasar App (sandee-comp)
+# Sandee Comp Rental
 
-## Install the dependencies
+ระบบตัวอย่างเช่าบิ๊กไบค์และบิ๊กสกู๊ตเตอร์ สร้างด้วย Quasar และ Vue 3 โดยยึดแนวทางจาก lab4 ได้แก่ การแยกบทบาทผู้ใช้, การตรวจสอบฟอร์ม, การทำ CRUD, การแจ้งผล และการจัดการรายการข้อมูล
 
-```bash
-pnpm install
-# or: yarn/npm/bun install
-```
+## เริ่มต้นใช้งาน
 
-### Start the app in development mode (HMR, error reporting, etc.)
+เปิด Terminal แรกเพื่อรัน JSON Server:
 
 ```bash
-quasar dev
+npm run api
 ```
 
-### Format & Lint the files
+จากนั้นเปิด Terminal ที่สองเพื่อรันหน้าเว็บ:
 
 ```bash
-pnpm run lint
-# or: yarn/npm/bun run lint
+npm run dev
 ```
 
-...or just check formatting & linting:
+ติดตั้ง dependencies ก่อนหากยังไม่ได้ติดตั้งด้วย `npm install`
+
+ข้อมูลรถและรายการจองเก็บใน `api/db.json` ผ่าน JSON Server พอร์ต `3007` จึงใช้ข้อมูลชุดเดียวกันได้จาก Edge และ Chrome บนเครื่องเดียวกัน เมื่อมีการแก้ไขจากอีกเบราว์เซอร์ให้ reload หน้าเพื่อโหลดข้อมูลล่าสุด ส่วนสถานะการเข้าสู่ระบบยังเก็บแยกตามเบราว์เซอร์
+
+## บัญชีทดลอง
+
+| บทบาท | Username | Password |
+| --- | --- | --- |
+| ลูกค้าทั่วไป | `customer` | `123456` |
+| แอดมิน | `admin` | `123456` |
+
+ลูกค้าสามารถค้นหาและกรองรถ ดูรายละเอียด/สเปก คำนวณค่าเช่าตามจำนวนวัน ส่งคำขอจอง และติดตามรายการจองได้ แอดมินสามารถเพิ่ม แก้ไข ปิด/เปิด หรือลบข้อมูลรถ และยืนยันหรือยกเลิกคำขอจอง
+
+บัญชีเข้าสู่ระบบเป็นข้อมูลทดลองฝั่งหน้าเว็บ ไม่ใช่ระบบยืนยันตัวตนที่ปลอดภัยสำหรับใช้งานจริง
+
+## ทดสอบบันทึกข้อมูลด้วย Postman
+
+ขณะ JSON Server กำลังทำงาน ส่งคำขอ `POST` ไปที่ `http://127.0.0.1:3007/vehicles` เลือก Body → raw → JSON แล้วใส่ข้อมูลรถหนึ่งรายการ (ไม่ต้องใส่ `id` เพราะ JSON Server สร้างให้):
+
+```json
+{
+  "brand": "Honda",
+  "name": "CB500X",
+  "category": "Big Bike",
+  "cc": 471,
+  "pricePerDay": 1800,
+  "fuel": "เบนซิน 95",
+  "transmission": "6 เกียร์",
+  "description": "รถสำหรับเดินทางไกล",
+  "image": "/images/bike-rental-background.jpg",
+  "active": true
+}
+```
+
+ตรวจสอบรายการด้วย `GET http://127.0.0.1:3007/vehicles` ข้อมูลที่ POST สำเร็จจะถูกเขียนลง `api/db.json` โดย JSON Server
+
+## ตรวจสอบและ build
 
 ```bash
-pnpm run lint:check
-# or: yarn/npm/bun run lint:check
+npm run lint:check
+npm run build
 ```
-
-### Build the app for production
-
-```bash
-quasar build
-```
-
-### Customize the configuration
-
-See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-config-file).

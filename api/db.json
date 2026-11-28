@@ -1,0 +1,31 @@
+{
+  "vehicles": [
+    {
+      "brand": "Honda",
+      "name": "cbr500r",
+      "category": "Big Bike",
+      "cc": 497,
+      "pricePerDay": 1500,
+      "fuel": "E20",
+      "transmission": "6 เกียร์",
+      "description": "รถขนาดกลาง",
+      "image": "https://car3.autoimg.cn/cardfs/newcarbig/g8/M06/33/5E/autohomecar__ChsEwGFhPFaAR-h2AAqUPY_w-DA650.png",
+      "active": true,
+      "id": 1
+    },
+    {
+      "brand": "Honda",
+      "name": "Xmax 350",
+      "category": "Big Scooter",
+      "cc": 349,
+      "pricePerDay": 1500,
+      "fuel": "เบนซิน 95",
+      "transmission": "6 เกียร์",
+      "description": "ออโต้ ขับง่าย สบาย",
+      "image": "https://car2.autoimg.cn/cardfs/newcarbig/g26/M06/78/7C/autohomecar__ChwFkGFyZ0OAaBduABU3rkOB-hE480.png",
+      "active": true,
+      "id": 2
+    }
+  ],
+  "bookings": []
+}

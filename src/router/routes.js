@@ -3,8 +3,20 @@ const routes = [
     path: '/',
     component: () => import('@/layouts/MainLayout.vue'),
     children: [
-      { path: '', component: () => import('@/pages/IndexPage.vue') },
-      { path: 'second', component: () => import('@/pages/SecondPage.vue') },
+      { path: '', name: 'home', component: () => import('@/pages/IndexPage.vue') },
+      { path: 'login', name: 'login', component: () => import('@/pages/LoginPage.vue') },
+      {
+        path: 'my-bookings',
+        name: 'my-bookings',
+        component: () => import('@/pages/MyBookingsPage.vue'),
+        meta: { requiresCustomer: true },
+      },
+      {
+        path: 'admin',
+        name: 'admin',
+        component: () => import('@/pages/AdminPage.vue'),
+        meta: { requiresAdmin: true },
+      },
     ],
   },
 

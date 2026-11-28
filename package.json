@@ -1,8 +1,8 @@
 {
   "name": "sandee-comp",
   "version": "0.0.1",
-  "description": "A Quasar Project",
-  "productName": "Quasar App",
+  "description": "ระบบตัวอย่างสำหรับจองเช่าบิ๊กไบค์และบิ๊กสกู๊ตเตอร์",
+  "productName": "Sandee Comp Rental",
   "author": "Dajavu-a <thanaphatsandee@gmail.com>",
   "type": "module",
   "private": true,
@@ -10,11 +10,13 @@
     "lint": "prettier --write \"**/*.{js,vue,css,scss,html,md,json}\" --ignore-path .gitignore && eslint --fix -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,vue}\"",
     "lint:check": "prettier \"**/*.{js,vue,css,scss,html,md,json}\" --ignore-path .gitignore && eslint -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,vue}\"",
     "dev": "quasar dev",
+    "api": "json-server --watch api/db.json --port 3007 --host 127.0.0.1",
     "build": "quasar build",
     "postinstall": "quasar prepare --silent"
   },
   "dependencies": {
     "@quasar/extras": "^2.1.0",
+    "axios": "^1.20.0",
     "quasar": "^2.36.0",
     "vue": "^3.5.22",
     "vue-router": "^5.0.6"
@@ -26,6 +28,7 @@
     "globals": "^17.4.0",
     "vite-plugin-checker": "^0.14.5",
     "vue-eslint-parser": "^10.4.0",
+    "json-server": "^0.17.4",
     "@vue/eslint-config-prettier": "^10.2.0",
     "prettier": "^3.8.1",
     "@quasar/app-vite": "^3.10.4",
