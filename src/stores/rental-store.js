@@ -165,9 +165,10 @@ export function useRentalStore() {
       state.vehicles = state.vehicles.filter((vehicle) => String(vehicle.id) !== String(vehicleId))
     },
     async updateBookingStatus(bookingId, status) {
-      const booking = await updateBooking(bookingId, { status })
       const index = state.bookings.findIndex((item) => String(item.id) === String(bookingId))
       if (index === -1) throw new Error('ไม่พบข้อมูลการจอง')
+      const { id, ...bookingData } = state.bookings[index]
+      const booking = await updateBooking(id, { ...bookingData, status })
       state.bookings.splice(index, 1, booking)
     },
   }

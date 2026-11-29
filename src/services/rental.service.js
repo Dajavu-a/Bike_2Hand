@@ -25,5 +25,5 @@ export const updateVehicle = (id, vehicle) =>
 export const deleteVehicle = (id) => request('ลบข้อมูลรถ', () => api.delete(`/vehicles/${id}`))
 export const createBooking = (booking) =>
   request('บันทึกรายการจอง', () => api.post('/bookings', booking))
-export const updateBooking = (id, changes) =>
-  request('แก้ไขรายการจอง', () => api.patch(`/bookings/${id}`, changes))
+export const updateBooking = (id, booking) =>
+  request('แก้ไขรายการจอง', () => api.put(`/bookings/${id}`, booking))
